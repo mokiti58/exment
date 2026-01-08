@@ -10,6 +10,7 @@ class NotifyAction extends EnumBase
     public const SHOW_PAGE = "2";
     public const SLACK = "3";
     public const MICROSOFT_TEAMS = "4";
+    public const WEBHOOK = "5";
 
     /**
      * Whether this action is chat message.
@@ -24,7 +25,7 @@ class NotifyAction extends EnumBase
         }
         $notify_action = is_array($action_setting) ? array_get($action_setting, 'notify_action') : $action_setting;
 
-        if (in_array($notify_action, [static::SLACK, static::MICROSOFT_TEAMS])) {
+        if (in_array($notify_action, [static::SLACK, static::MICROSOFT_TEAMS, static::WEBHOOK])) {
             return true;
         }
 
@@ -77,6 +78,10 @@ class NotifyAction extends EnumBase
                 ];
 
             case static::MICROSOFT_TEAMS:
+                return [
+                ];
+
+            case static::WEBHOOK:
                 return [
                 ];
         }

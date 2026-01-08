@@ -2513,6 +2513,7 @@ return [
             'show_page' => 'In-system alert',
             'slack' => 'Slack',
             'microsoft_teams' => 'Microsoft Teams',
+            'webhook' => 'Webhook',
         ],
 
         'notify_action_target_options' => [

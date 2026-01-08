@@ -426,6 +426,11 @@ class NotifyService
                     $params['webhook_url'] = array_get($action_setting, 'webhook_url');
                     static::notifyTeams($params);
                     break;
+
+                case NotifyAction::WEBHOOK:
+                    $params['webhook_url'] = array_get($action_setting, 'webhook_url');
+                    static::notifyWebhook($params);
+                    break;
             }
             // call notified trigger operations
             //CustomOperation::operationExecuteEvent(CustomOperationType::NOTIFIED, $custom_value, true);
@@ -571,6 +576,18 @@ class NotifyService
     public static function notifyTeams(array $params = [])
     {
         return static::notifyWebHook($params, Notifications\MicrosoftTeamsSender::class);
+    }
+
+
+    /**
+     * Notify webhook
+     *
+     * @param array $params
+     * @return Notifications\SenderBase
+     */
+    public static function notifyWebhook(array $params = [])
+    {
+        return static::notifyWebHook($params, Notifications\WebhookSender::class);
     }
 
 
